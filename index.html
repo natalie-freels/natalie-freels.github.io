@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalie Freels, PA-C · practices, advises, ships</title>
+<meta name="description" content="Natalie Freels, PA-C. Hospital internal medicine PA, clinical informaticist, and advisor to healthtech companies. She practices, advises, and ships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FDFDFB;
+    --ink: #2B342E;
+    --ink-soft: #5C6660;
+    --sage: #8FA98F;
+    --sage-deep: #5C7A60;
+    --sage-mist: #EFF3EE;
+    --pink: #E48FA2;
+    --pink-soft: #F9E3E9;
+    --line: #E4E9E2;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--pink-soft); }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+  a { color: var(--sage-deep); text-decoration: none; border-bottom: 1px solid var(--sage); transition: color .2s, border-color .2s; }
+  a:hover { color: var(--pink); border-color: var(--pink); }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- header ---------- */
+  header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  header nav { display: flex; gap: 22px; }
+  header nav a { border: none; font-size: 14px; color: var(--ink-soft); }
+  header nav a:hover { color: var(--pink); }
+  .brand { font-family: var(--mono); font-size: 13px; color: var(--ink); letter-spacing: .04em; }
+  .brand .dot { color: var(--pink); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 84px 0 56px; }
+
+  .hero .eyebrow { margin-bottom: 26px; display: flex; align-items: center; gap: 12px; }
+  .hero .eyebrow::before {
+    content: "";
+    width: 34px; height: 1px;
+    background: var(--pink);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(40px, 6.5vw, 64px);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    margin-bottom: 26px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--sage-deep);
+  }
+
+  .hero p.lede {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  /* telemetry strip */
+  .telemetry {
+    margin-top: 52px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    overflow: hidden;
+  }
+  .telemetry svg { display: block; width: 100%; height: 38px; }
+  .telemetry path {
+    fill: none;
+    stroke: var(--sage);
+    stroke-width: 1.5;
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    animation: trace 3.2s ease-out .3s forwards;
+  }
+  @keyframes trace { to { stroke-dashoffset: 0; } }
+
+  /* ---------- verbs section ---------- */
+  .verbs { padding: 72px 0; }
+
+  .verbs h2.sentence {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.3;
+    margin-bottom: 40px;
+  }
+  .verbs h2.sentence .she { color: var(--ink-soft); }
+
+  .verb-btn {
+    font: inherit;
+    font-style: italic;
+    background: none;
+    border: none;
+    border-bottom: 2px solid var(--line);
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0 1px 2px;
+    transition: color .25s, border-color .25s;
+  }
+  .verb-btn:hover { color: var(--pink); }
+  .verb-btn[aria-selected="true"] {
+    color: var(--sage-deep);
+    border-color: var(--pink);
+  }
+
+  .verb-panels { position: relative; }
+  .verb-panel {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    animation: rise .45s ease both;
+  }
+  .verb-panel.active { display: grid; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .verb-panel h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .verb-panel p { color: var(--ink-soft); margin-bottom: 14px; }
+  .verb-panel ul { list-style: none; margin-top: 4px; }
+  .verb-panel li {
+    padding: 10px 0 10px 20px;
+    border-top: 1px solid var(--line);
+    position: relative;
+    font-size: 15.5px;
+  }
+  .verb-panel li:last-child { border-bottom: 1px solid var(--line); }
+  .verb-panel li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 19px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .verb-panel .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    background: var(--sage-mist);
+    border-radius: 3px;
+    padding: 2px 7px;
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+
+  .verb-quote {
+    margin-top: 22px;
+    padding-left: 16px;
+    border-left: 2px solid var(--pink);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  /* ---------- story ---------- */
+  .story { padding: 72px 0; border-top: 1px solid var(--line); }
+
+  .section-head { margin-bottom: 44px; }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 36px);
+    margin-top: 10px;
+  }
+
+  .timeline { position: relative; padding-left: 34px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+  .moment {
+    position: relative;
+    padding-bottom: 40px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .moment.seen { opacity: 1; transform: none; }
+  .moment:last-child { padding-bottom: 0; }
+  .moment::before {
+    content: "";
+    position: absolute;
+    left: -32px; top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--sage);
+  }
+  .moment.pink::before { border-color: var(--pink); background: var(--pink-soft); }
+  .moment .when {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    color: var(--sage-deep);
+    text-transform: uppercase;
+  }
+  .moment h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 20px;
+    margin: 6px 0 8px;
+  }
+  .moment p { color: var(--ink-soft); max-width: 620px; font-size: 16px; }
+
+  /* ---------- work ---------- */
+  .work { padding: 72px 0; border-top: 1px solid var(--line); }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 26px 24px 22px;
+    background: #fff;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    border-color: var(--sage);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(92,122,96,.09);
+  }
+  .card .kind {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+  .card p { font-size: 15px; color: var(--ink-soft); flex: 1; }
+  .card .go {
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: .05em;
+  }
+  .card .go a { border: none; }
+  .card .go a::after { content: " ↗"; color: var(--pink); }
+
+  /* ---------- person ---------- */
+  .person { padding: 72px 0; border-top: 1px solid var(--line); background: var(--sage-mist); }
+  .person-body { max-width: 620px; }
+  .person p { color: var(--ink-soft); margin-bottom: 16px; }
+  .person p strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 56px 0 72px;
+  }
+  footer h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    margin: 10px 0 18px;
+  }
+  .contact-row { display: flex; gap: 26px; flex-wrap: wrap; margin-bottom: 40px; }
+  .contact-row a { font-family: var(--mono); font-size: 13.5px; border: none; }
+  .contact-row a::before { content: "→ "; color: var(--pink); }
+  footer .creds {
+    font-size: 13px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    max-width: 640px;
+  }
+
+  @media (max-width: 720px) {
+    .verb-panel, .cards { grid-template-columns: 1fr; }
+    .hero { padding: 60px 0 44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .telemetry path { animation: none; stroke-dashoffset: 0; }
+    .moment { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="brand">nfreels<span class="dot">.</span>pa-c</span>
+    <nav>
+      <a href="#story">Story</a>
+      <a href="#work">Work</a>
+      <a href="#person">Off the clock</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow mono">Jacksonville, FL · Hospital medicine · Informatics · Healthtech</div>
+    <h1>Natalie Freels, PA-C<br>where medicine <em>meets healthtech</em>.</h1>
+    <p class="lede">Hospitalist at Mayo Clinic Florida. Clinical informaticist. Host of the HealthTech Hotseat. Advisor for healthtech companies. The common thread is diagnosis: patients, workflows, and products that aren't finding traction.</p>
+  </div>
+  <div class="wrap telemetry" aria-hidden="true">
+    <svg viewBox="0 0 880 40" preserveAspectRatio="none">
+      <path d="M0,20 L120,20 L132,20 L138,8 L146,32 L152,20 L290,20 L302,20 L308,6 L316,34 L322,20 L470,20 L482,20 L488,9 L496,31 L502,20 L650,20 L662,20 L668,7 L676,33 L682,20 L880,20"/>
+    </svg>
+  </div>
+</section>
+
+<section class="verbs" id="verbs">
+  <div class="wrap">
+    <h2 class="sentence">
+      <span class="she">She</span>
+      <button class="verb-btn" data-verb="practices" aria-selected="true">practices</button>,
+      <button class="verb-btn" data-verb="advises" aria-selected="false">advises</button>,
+      <span class="she">and</span>
+      <button class="verb-btn" data-verb="ships" aria-selected="false">ships</button>.
+    </h2>
+
+    <div class="verb-panels">
+
+      <div class="verb-panel active" data-panel="practices">
+        <div>
+          <h3>At the bedside, every week.</h3>
+          <p>Full-time hospital internal medicine PA at Mayo Clinic Florida, managing complex, high-acuity patients on an academic service.</p>
+          <p class="verb-quote">Everything I know about healthtech starts at the bedside. Everything I do is tied back to the needs of patients and their families.</p>
+        </div>
+        <ul>
+          <li>Hospitalist PA, Division of Hospital Internal Medicine <span class="tag">2022–now</span></li>
+          <li>Provider Informaticist, Division of Hospital Internal Medicine</li>
+          <li>Preceptor for PA students</li>
+          <li>Epic Physician Builder certification <span class="tag">in progress</span></li>
+          <li>Diplomate, American College of Lifestyle Medicine</li>
+          <li>Clinical research focusing on inpatient wearables and digital health</li>
+        </ul>
+      </div>
+
+      <div class="verb-panel" data-panel="advises">
+        <div>
+          <h3>Inside the hospital and out.</h3>
+          <p>Inside Mayo: division informatics lead and a clinical voice on enterprise governance. Outside: founder of InsightHealth Consulting, helping healthtech companies understand how their product fits real clinical care delivery and how to communicate that clearly.</p>
+          <p class="verb-quote">Products rarely fail on the tech. They fail on fit and value communication.</p>
+        </div>
+        <ul>
+          <li>Clinical input to enterprise AI, digital experience, and transformation teams <span class="tag">At Mayo</span></li>
+          <li>Florida Clinical Systems Coordinating Group, clinical governance for EHR change <span class="tag">At Mayo</span></li>
+          <li>Emergency Preparedness Subcommittee, Member and Clinical Advisor: clinical operations continuity and digital outage response <span class="tag">At Mayo</span></li>
+          <li>15+ healthtech companies advised, pre-seed to growth <span class="tag">Industry</span></li>
+          <li>Expert-in-the-loop for founders and product teams: unmet need, workflow fit, adoption strategy, and go-to-market <span class="tag">Industry</span></li>
+        </ul>
+      </div>
+
+      <div class="verb-panel" data-panel="ships">
+        <div>
+          <h3>Builds that reach real workflows.</h3>
+          <p>Not just opinions about tools, but actual build. As Provider Informaticist and an enterprise SME, she participates directly in local Epic builds for her division. As a beta tester for new Epic features, her feedback informs builds used by health systems around the world.</p>
+          <p class="verb-quote">It counts when it reaches a patient.</p>
+        </div>
+        <ul>
+          <li>Local Epic builds for her division, as Provider Informaticist and enterprise SME</li>
+          <li>Beta testing that informs Epic builds used around the world</li>
+          <li>Copay Compass, built with AI-assisted development, in daily use at the point of care <span class="tag">live</span></li>
+          <li>The HealthTech Hotseat, a podcast on clinical implementation</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a hospitalist ended up in healthtech</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="moment">
+        <span class="when">Growing up</span>
+        <h3>Always building something</h3>
+        <p>She grew up tinkering with machines and building things. At 9 she gave her first pitch, making the case for her K-8 school to switch from styrofoam to reusable lunch trays. At 11 she spent a summer learning to build her first website.</p>
+      </div>
+      <div class="moment">
+        <span class="when">Georgia Tech</span>
+        <h3>Psychology at an engineering school</h3>
+        <p>Studied how people think and decide, surrounded by people building systems. Worked in fMRI research, wrote a capstone on sleep hygiene in college students, completed AEMT school, and worked part time along the way.</p>
+      </div>
+      <div class="moment">
+        <span class="when">University of Florida → Mayo Clinic, 2022</span>
+        <h3>The bedside</h3>
+        <p>PA school, then hospital internal medicine at Mayo Clinic Florida. Long shifts, complicated patients, and a close view of how care actually gets delivered.</p>
+      </div>
+      <div class="moment pink">
+        <span class="when">2023</span>
+        <h3>Provider Informaticist</h3>
+        <p>Digital health and the EMR affect practice as directly as anything else in the hospital. After enough workflows that didn't match the reality of a shift, she stopped complaining about the EHR and started learning to rebuild pieces of it.</p>
+      </div>
+      <div class="moment">
+        <span class="when">2025</span>
+        <h3>InsightHealth Consulting</h3>
+        <p>Healthtech companies kept building products that stalled in pilots. She founded IHC to help them figure out why: unmet need, workflow fit, adoption drivers, and how to speak credibly with clinicians about all three.</p>
+      </div>
+      <div class="moment pink">
+        <span class="when">2026</span>
+        <h3>All four at once</h3>
+        <p>Launched The HealthTech Hotseat. Shipped Copay Compass into daily use. Still on service every week, which keeps the rest grounded.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">Work</span>
+      <h2>Selected projects</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="kind">Shipped tool</div>
+        <h3>Copay Compass</h3>
+        <p>A live web tool that helps prescribers, pharmacists, and patients navigate copay cards, coupons, and assistance programs. Built with AI-assisted development and in daily use at the point of care.</p>
+        <div class="go"><a href="https://copaycompass.tiiny.site" target="_blank" rel="noopener">copaycompass.tiiny.site</a> &nbsp;·&nbsp; <a href="https://github.com/natalie-freels/copay-compass" target="_blank" rel="noopener">source</a></div>
+      </div>
+      <div class="card">
+        <div class="kind">Consultancy</div>
+        <h3>InsightHealth Consulting</h3>
+        <p>Clinical strategy for healthtech companies. Gap analyses, strategy sprints, and ongoing advising on unmet clinical need, workflow fit, and adoption.</p>
+        <div class="go"><a href="mailto:natalie@insighthealthconsulting.com">natalie@insighthealthconsulting.com</a></div>
+      </div>
+      <div class="card">
+        <div class="kind">Podcast</div>
+        <h3>The HealthTech Hotseat</h3>
+        <p>Short interviews and commentary on building clinically sound products and getting them adopted in real care settings.</p>
+        <div class="go"><a href="https://www.youtube.com/@HealthTechHotSeat" target="_blank" rel="noopener">YouTube</a> &nbsp;·&nbsp; <a href="https://open.spotify.com/show/6h1uwDLXGSCN559MNysFYs" target="_blank" rel="noopener">Spotify</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="person" id="person">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">Off the clock</span>
+      <h2>Outside the hospital</h2>
+    </div>
+    <div class="person-body">
+      <p>Outside of work, Natalie is a <strong>wife and mom of two</strong>, and most of her best hours go to her family.</p>
+      <p>She runs on good coffee and daily movement, with a current obsession: raising her VO2 max.</p>
+      <p>There is usually something fermenting on the kitchen counter: her beloved sourdough starter on Thursdays, next to a jar of vegetables (right now, tomatoes).</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="mono">Contact</span>
+    <h2>Working on something in healthtech? Say hello.</h2>
+    <div class="contact-row">
+      <a href="mailto:natalie@insighthealthconsulting.com">natalie@insighthealthconsulting.com</a>
+      <a href="https://www.linkedin.com/in/natalie-freels" target="_blank" rel="noopener">linkedin/natalie-freels</a>
+      <a href="https://github.com/natalie-freels" target="_blank" rel="noopener">github/natalie-freels</a>
+    </div>
+    <p class="creds">Natalie Freels, MPAS, PA-C, DipACLM · Master of Physician Assistant Studies, University of Florida · BS Psychology, Georgia Institute of Technology · NCCPA board-certified · Licensed in Florida · Epic Physician Builder certification in progress.</p>
+  </div>
+</footer>
+
+<script>
+  // Verb switcher: click to select; gently auto-cycles until first interaction.
+  const verbs = ["practices", "advises", "ships"];
+  const buttons = document.querySelectorAll(".verb-btn");
+  const panels = document.querySelectorAll(".verb-panel");
+  let idx = 0;
+  let userTookOver = false;
+
+  function show(verb) {
+    buttons.forEach(b => b.setAttribute("aria-selected", String(b.dataset.verb === verb)));
+    panels.forEach(p => p.classList.toggle("active", p.dataset.panel === verb));
+    idx = verbs.indexOf(verb);
+  }
+
+  buttons.forEach(b => b.addEventListener("click", () => {
+    userTookOver = true;
+    show(b.dataset.verb);
+  }));
+
+  const cycle = setInterval(() => {
+    if (userTookOver) { clearInterval(cycle); return; }
+    show(verbs[(idx + 1) % verbs.length]);
+  }, 4500);
+
+  // Timeline scroll-reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("seen"); });
+  }, { threshold: 0.25 });
+  document.querySelectorAll(".moment").forEach(m => io.observe(m));
+</script>
+
+</body>
+</html>
